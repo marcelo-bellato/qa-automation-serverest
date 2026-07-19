@@ -1,0 +1,24 @@
+{
+  "name": "qa-automation-serverest",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcelo-bellato/qa-automation-serverest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marcelo-bellato/qa-automation-serverest/issues"
+  },
+  "homepage": "https://github.com/marcelo-bellato/qa-automation-serverest#readme",
+  "description": "",
+  "devDependencies": {
+    "@faker-js/faker": "^10.5.0",
+    "cypress": "^15.18.1"
+  }
+}
