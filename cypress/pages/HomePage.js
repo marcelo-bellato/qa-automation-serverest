@@ -1,13 +1,13 @@
 class HomePage {
 
+  elements = {
+    logoutButton: () => cy.get('[data-testid="logout"]')
+  };
+
   validateHomePage() {
-    cy.url().should('include', '/home');
+    cy.location('pathname', { timeout: 10000 })
+      .should('eq', '/home');  
   }
-
-  validateLogoutButton() {
-    cy.get('[data-testid="logout"]').should('be.visible');
-  }
-
 }
 
 export default new HomePage();
