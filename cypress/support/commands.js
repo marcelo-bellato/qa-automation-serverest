@@ -1,45 +1,49 @@
 const apiUrl = Cypress.env('apiUrl');
 
-/* ==========================
-   Users Commands
-========================== */
+const usersUrl = `${apiUrl}/usuarios`;
+const loginUrl = `${apiUrl}/login`;
+
+// ==========================
+// Users Commands
+// ==========================
 
 Cypress.Commands.add('createUser', (user) => {
-  return cy.request({
-    method: 'POST',
-    url: `${apiUrl}/usuarios`,
-    body: user
-  });
+    return cy.request({
+        method: 'POST',
+        url: usersUrl,
+        body: user,
+        failOnStatusCode: false
+    });
 });
 
 Cypress.Commands.add('getUser', (userId) => {
-  return cy.request({
-    method: 'GET',
-    url: `${apiUrl}/usuarios/${userId}`,
-    failOnStatusCode: false
-  });
+    return cy.request({
+        method: 'GET',
+        url: `${usersUrl}/${userId}`,
+        failOnStatusCode: false
+    });
 });
 
 Cypress.Commands.add('deleteUser', (userId) => {
-  return cy.request({
-    method: 'DELETE',
-    url: `${apiUrl}/usuarios/${userId}`,
-    failOnStatusCode: false
-  });
+    return cy.request({
+        method: 'DELETE',
+        url: `${usersUrl}/${userId}`,
+        failOnStatusCode: false
+    });
 });
 
-/* ==========================
-   Authentication Commands
-========================== */
+// ==========================
+// Authentication Commands
+// ==========================
 
 Cypress.Commands.add('login', (email, password) => {
-  return cy.request({
-    method: 'POST',
-    url: `${apiUrl}/login`,
-    body: {
-      email,
-      password
-    },
-    failOnStatusCode: false
-  });
+    return cy.request({
+        method: 'POST',
+        url: loginUrl,
+        body: {
+            email,
+            password
+        },
+        failOnStatusCode: false
+    });
 });

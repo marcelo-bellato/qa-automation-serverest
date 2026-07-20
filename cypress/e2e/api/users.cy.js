@@ -1,19 +1,19 @@
-import { createUser } from '../../utils/userFactory';
+import { createUserData } from '../../utils/userFactory';
 
 describe('Usuários API', () => {
 
     it('deve cadastrar um usuário com sucesso', () => {
 
-        const user = createUser();
+        const user = createUserData();
 
-        cy.createUser(user).then((response) => {
+        cy.createUser(user).then((createResponse) => {
 
-            expect(response.status).to.eq(201);
-            expect(response.body.message).to.eq('Cadastro realizado com sucesso');
+            expect(createResponse.status).to.eq(201);
+            expect(createResponse.body.message).to.eq('Cadastro realizado com sucesso');
 
-            expect(response.body).to.have.property('_id');
-            expect(response.body._id).to.be.a('string');
-            expect(response.body._id).to.not.be.empty;
+            expect(createResponse.body).to.have.property('_id');
+            expect(createResponse.body._id).to.be.a('string');
+            expect(createResponse.body._id).to.not.be.empty;
 
         });
 
@@ -21,7 +21,7 @@ describe('Usuários API', () => {
 
     it('deve buscar um usuário existente', () => {
 
-        const user = createUser();
+        const user = createUserData();
 
         cy.createUser(user).then((createResponse) => {
 
@@ -42,7 +42,7 @@ describe('Usuários API', () => {
 
     it('deve excluir um usuário', () => {
 
-        const user = createUser();
+        const user = createUserData();
 
         cy.createUser(user).then((createResponse) => {
 
@@ -62,18 +62,21 @@ describe('Usuários API', () => {
 
     it('deve retornar erro ao buscar um usuário excluído', () => {
 
-        const user = createUser();
+        const user = createUserData();
 
         cy.createUser(user).then((createResponse) => {
 
             const userId = createResponse.body._id;
 
-            cy.deleteUser(userId).then(() => {
+            cy.deleteUser(userId).then((deleteResponse) => {
 
-                cy.getUser(userId).then((response) => {
+                expect(deleteResponse.status).to.eq(200);
 
-                    expect(response.status).to.eq(400);
-                    expect(response.body.message).to.eq('Usuário não encontrado');
+                cy.getUser(userId).then((getResponse) => {
+
+                    expect(getResponse.status).to.eq(400);
+                    expect(getResponse.body.message)
+                        .to.eq('Usuário não encontrado');
 
                 });
 
